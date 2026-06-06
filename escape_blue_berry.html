@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue World</title>
+
+    <style>
+        body{
+            background: linear-gradient(to bottom, #057dcd, #0a5fa8);
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+        }
+
+        .div1{
+            text-align: center;
+            color: #1e3d58;
+            font-weight: 1000;
+            margin-top: 120px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1{
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        h4{
+            color: #dff6ff;
+            letter-spacing: 2px;
+        }
+
+        .berry{
+            position: absolute;
+            font-size: 70px;
+            animation: float 4s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .b1{
+            top: 50px;
+            left: 50px;
+        }
+
+        .b2{
+            top: 100px;
+            right: 80px;
+            animation-delay: 1s;
+        }
+
+        .b3{
+            bottom: 80px;
+            left: 100px;
+            animation-delay: 2s;
+        }
+
+        .b4{
+            bottom: 50px;
+            right: 100px;
+            animation-delay: 1.5s;
+        }
+
+        .b5{
+            top: 300px;
+            left: 250px;
+            font-size: 50px;
+        }
+
+        .b6{
+            top: 250px;
+            right: 250px;
+            font-size: 50px;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-25px);
+            }
+        }
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(5px);
+        }
+
+        .c1{
+            width: 150px;
+            height: 150px;
+            top: 20px;
+            left: 300px;
+        }
+
+        .c2{
+            width: 200px;
+            height: 200px;
+            bottom: 20px;
+            right: 250px;
+        }
+
+        .c3{
+            width: 100px;
+            height: 100px;
+            top: 250px;
+            right: 450px;
+        }
+
+        .c4{
+            width: 80px;
+            height: 80px;
+            bottom: 150px;
+            left: 350px;
+        }
+
+        .c5{
+            width: 120px;
+            height: 120px;
+            top: 150px;
+            right: 150px;
+        }
+ #rabbit{
+    position:absolute;
+    font-size:70px;
+    left:50%;
+    top:70%;
+    z-index:100;
+    pointer-events:none;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="circle c4"></div>
+    <div class="circle c5"></div>
+
+  <div class="berry b1">🫐</div>
+<div class="berry b2">🫐</div>
+<div class="berry b3">🫐</div>
+<div class="berry b4">🫐</div>
+<div class="berry b5">🫐</div>
+<div class="berry b6">🫐</div>
+
+    <div class="div1">
+        <h1>Just blue world thing...💙</h1>
+        <h4>- i'm your blueberry 🫐</h4>
+    </div>
+    <br>
+
+   <div id="rabbit">🐰</div>
+   <script>
+
+const rabbit = document.getElementById("rabbit");
+const berries = document.querySelectorAll(".berry");
+
+// Rabbit follows cursor
+document.addEventListener("mousemove", (e) => {
+
+    rabbit.style.left = e.clientX + "px";
+    rabbit.style.top = e.clientY + "px";
+
+    berries.forEach(berry => {
+
+        const rabbitRect = rabbit.getBoundingClientRect();
+        const berryRect = berry.getBoundingClientRect();
+
+        const dx = berryRect.left - rabbitRect.left;
+        const dy = berryRect.top - rabbitRect.top;
+
+        const distance = Math.sqrt(dx*dx + dy*dy);
+
+        // If rabbit gets close
+        if(distance < 150){
+
+            const moveX = (dx / distance) * 100;
+            const moveY = (dy / distance) * 100;
+
+            let newLeft = berry.offsetLeft + moveX;
+            let newTop = berry.offsetTop + moveY;
+
+            // Keep inside screen
+            newLeft = Math.max(0, Math.min(window.innerWidth - 80, newLeft));
+            newTop = Math.max(0, Math.min(window.innerHeight - 80, newTop));
+
+            berry.style.left = newLeft + "px";
+            berry.style.top = newTop + "px";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
